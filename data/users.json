@@ -1,0 +1,29 @@
+[
+  {
+    "id": "USR-ADMIN",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "createdAt": "2026-11-03T08:00:00.000Z",
+    "lastLogin": "2026-12-10T08:23:17.600Z",
+    "passwordHash": "scrypt$f3d988082a47cd28799910f8d472680c$bf4f3b3c7c5e2283a86d4c3b17c56d0eb86c5e772dd25defccf9b2d1da1527d91116a823ea32fc9d56cb5efa0747bcd36e77f83f564c64bd4305ae9de807b96d"
+  },
+  {
+    "id": "USR-101",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "password": "user123",
+    "role": "user",
+    "createdAt": "2026-11-03T08:30:00.000Z",
+    "lastLogin": "2026-11-03T08:29:14.317Z"
+  },
+  {
+    "id": "USR-102",
+    "username": "budi",
+    "name": "Budi Santoso (Staff FO)",
+    "password": "user123",
+    "role": "user",
+    "createdAt": "2026-11-03T09:00:00.000Z",
+    "lastLogin": "2026-11-03T11:20:00.000Z"
+  }
+]

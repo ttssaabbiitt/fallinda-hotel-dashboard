@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallinda Hotel - Inhouse Report & Front Office Dashboard</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#0f172a',
+            },
+            hotel: {
+              gold: '#d97706',
+              navy: '#0f172a',
+              emerald: '#059669',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased">
+
+  <!-- Header Navigation -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Info -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center shadow-md shadow-amber-500/20 text-slate-950 font-black text-xl">
+            FH
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-xl tracking-tight text-white">FALLINDA HOTEL</h1>
+              <span class="text-[10px] font-semibold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full">Front Office System</span>
+            </div>
+            <p class="text-xs text-slate-400">Inhouse Reported & Guest Management Dashboard</p>
+          </div>
+        </div>
+
+        <!-- Clock & Controls -->
+        <div class="flex items-center gap-3">
+          <div class="hidden lg:flex flex-col text-right pr-3 border-r border-slate-800">
+            <div id="liveClock" class="font-mono text-sm font-semibold text-amber-400">--:--:-- WIB</div>
+            <div id="liveDate" class="text-xs text-slate-400">-- --- ----</div>
+          </div>
+          
+          <button id="btnExportCsv" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shadow-sm">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Export CSV</span>
+          </button>
+
+          <button id="btnPrintReport" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shadow-sm">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Cetak Laporan</span>
+          </button>
+
+          <button id="btnOpenRateModal" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition shadow-sm" title="Lihat Daftar Tarif Kamar (Weekday & Weekend)">
+            <i data-lucide="badge-percent" class="w-4 h-4 text-amber-400"></i>
+            <span class="hidden sm:inline">Tarif Kamar</span>
+          </button>
+
+          <button id="btnOpenAddModal" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg shadow-emerald-600/30">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>+ Check-In Baru</span>
+          </button>
+
+          <!-- Admin Tracing Button (Only visible for Admin) -->
+          <button id="btnOpenTracing" style="display:none;" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition shadow-md shadow-amber-500/20">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span class="hidden md:inline">Tracing & Akun User</span>
+          </button>
+
+          <!-- User Profile & Logout -->
+          <div id="userProfileBar" style="display:none;" class="flex items-center gap-2.5 pl-3 border-l border-slate-800">
+            <div class="flex items-center gap-2">
+              <div id="userAvatar" class="w-8 h-8 rounded-lg bg-slate-800 text-amber-400 border border-slate-700 flex items-center justify-center font-bold text-xs uppercase">
+                U
+              </div>
+              <div class="text-left hidden sm:block">
+                <div id="userDisplayName" class="text-xs font-bold text-white leading-tight">User</div>
+                <div id="userRoleBadge" class="text-[10px] font-semibold text-emerald-400">Staff</div>
+              </div>
+            </div>
+
+            <!-- Logout Button -->
+            <button id="btnLogout" title="Keluar dari sistem" class="p-2 rounded-lg bg-slate-800 hover:bg-red-900/60 hover:text-red-300 text-slate-300 border border-slate-700 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+    <nav class="flex flex-wrap items-center gap-2" aria-label="Pilih dashboard">
+      <button id="btnDashboardAll" type="button" aria-pressed="true" class="px-4 py-2.5 text-xs font-bold rounded-xl bg-blue-600 text-white shadow-sm transition">
+        Semua Pengunjung
+      </button>
+      <button id="btnDashboardToday" type="button" aria-pressed="false" class="px-4 py-2.5 text-xs font-bold rounded-xl bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition">
+        Kedatangan Hari Ini
+      </button>
+      <span id="todayDashboardDate" class="hidden sm:inline text-xs text-slate-500 sm:ml-auto"></span>
+    </nav>
+
+    <!-- KPI Stats Cards -->
+    <section id="allStatsSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      
+      <!-- Card 1: In-House Guests -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-slate-500 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tamu In-House</span>
+          <div class="p-2 bg-emerald-50 rounded-xl text-emerald-600">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="statInHouseGuests" class="text-3xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs text-slate-500 font-medium">Orang (Pax)</span>
+        </div>
+        <div class="mt-2 text-[11px] text-emerald-700 flex items-center gap-1 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="statInHouseRooms">0 Kamar Terisi</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Occupancy Rate -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-slate-500 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Okupansi Kamar</span>
+          <div class="p-2 bg-blue-50 rounded-xl text-blue-600">
+            <i data-lucide="bed-double" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="statOccupancyRate" class="text-3xl font-extrabold text-slate-900">0%</span>
+        </div>
+        <!-- Progress bar -->
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
+          <div id="statOccupancyBar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Card 3: Today Arrivals -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-slate-500 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Arrival Hari Ini</span>
+          <div class="p-2 bg-amber-50 rounded-xl text-amber-600">
+            <i data-lucide="log-in" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="statArrivalsToday" class="text-3xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs text-slate-500 font-medium">Reservasi</span>
+        </div>
+        <p class="mt-2 text-[11px] text-slate-400">Jadwal kedatangan hari ini</p>
+      </div>
+
+      <!-- Card 4: Today Departures -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-slate-500 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Departure Hari Ini</span>
+          <div class="p-2 bg-purple-50 rounded-xl text-purple-600">
+            <i data-lucide="log-out" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="statDeparturesToday" class="text-3xl font-extrabold text-slate-900">0</span>
+          <span class="text-xs text-slate-500 font-medium">Check-Out</span>
+        </div>
+        <p class="mt-2 text-[11px] text-slate-400">Target jadwal kepulangan</p>
+      </div>
+
+      <!-- Card 5: Total Revenue -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-slate-500 mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Transaksi</span>
+          <div class="p-2 bg-emerald-50 rounded-xl text-emerald-600">
+            <i data-lucide="wallet" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="truncate">
+          <span id="statTotalRevenue" class="text-2xl font-extrabold text-slate-900">Rp 0</span>
+        </div>
+        <p id="statTotalTransactions" class="mt-2 text-[11px] text-slate-400">0 Transaksi</p>
+      </div>
+
+    </section>
+
+    <section id="todayStatsSection" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Ringkasan kedatangan hari ini">
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Reservasi Datang Hari Ini</div>
+        <div id="todayArrivalCount" class="mt-2 text-3xl font-extrabold text-slate-900">0</div>
+        <p class="mt-1 text-[11px] text-slate-500">Tamu dengan tanggal arrival hari ini</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Okupansi Kamar</div>
+        <div id="todayOccupancyRate" class="mt-2 text-3xl font-extrabold text-slate-900">0%</div>
+        <p id="todayOccupancyRooms" class="mt-1 text-[11px] text-slate-500">0 dari 0 kamar terisi</p>
+        <div class="w-full bg-slate-100 rounded-full h-1.5 mt-3 overflow-hidden">
+          <div id="todayOccupancyBar" class="bg-blue-600 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Jumlah Tamu (Pax)</div>
+        <div id="todayArrivalPax" class="mt-2 text-3xl font-extrabold text-slate-900">0</div>
+        <p class="mt-1 text-[11px] text-slate-500">Total tamu yang dijadwalkan datang</p>
+      </div>
+      <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Harga Reservasi</div>
+        <div id="todayArrivalRevenue" class="mt-2 text-2xl font-extrabold text-slate-900">Rp 0</div>
+        <p class="mt-1 text-[11px] text-slate-500">Akumulasi harga reservasi arrival hari ini</p>
+      </div>
+    </section>
+
+    <!-- Filters & Table Section -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+      
+      <!-- Toolbar / Filter Header -->
+      <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between bg-slate-50/50">
+        
+        <!-- Search bar -->
+        <div class="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-[minmax(220px,1fr)_minmax(260px,auto)] sm:items-center">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="Cari tamu, no kamar, HP, ID, atau email..." 
+              class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition placeholder-slate-400 shadow-sm"
+            >
+          </div>
+          <div id="dateRangeFilters" class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              Dari:
+              <input type="date" id="filterDateStart" aria-label="Tanggal arrival dari" class="min-w-0 flex-1 text-xs font-medium bg-white border border-slate-300 rounded-lg px-2 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+            </label>
+            <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+              Sampai:
+              <input type="date" id="filterDateEnd" aria-label="Tanggal arrival sampai" class="min-w-0 flex-1 text-xs font-medium bg-white border border-slate-300 rounded-lg px-2 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter dropdowns -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          
+          <!-- Status Filter -->
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-slate-500">Status:</label>
+            <select id="filterStatus" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Semua Status</option>
+              <option value="In-House">🟢 In-House</option>
+              <option value="Confirmed">🔵 Confirmed</option>
+              <option value="Checked Out">⚪ Checked Out</option>
+              <option value="Cancelled">🔴 Cancelled</option>
+            </select>
+          </div>
+
+          <!-- Room Type Filter -->
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-slate-500">Tipe:</label>
+            <select id="filterRoomType" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Semua Tipe</option>
+              <option value="Superior">Superior</option>
+              <option value="Deluxe Balkon">Deluxe Balkon</option>
+              <option value="Single">Single</option>
+              <option value="Deluxe">Deluxe</option>
+            </select>
+          </div>
+
+          <!-- Payment Filter -->
+          <div class="flex items-center gap-1.5">
+            <label class="text-xs font-semibold text-slate-500">Bayar:</label>
+            <select id="filterPayment" class="text-xs font-medium bg-white border border-slate-300 rounded-lg px-2.5 py-2 outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Semua Pembayaran</option>
+              <option value="Cash">Cash / Tunai</option>
+              <option value="Qris">QRIS</option>
+              <option value="Tiket.com">Tiket.com</option>
+              <option value="Agoda">Agoda</option>
+              <option value="Traveloka">Traveloka</option>
+              <option value="Transfer">Transfer Bank</option>
+            </select>
+          </div>
+
+          <!-- Reset Filter -->
+          <button id="btnResetFilters" class="px-2.5 py-2 text-xs text-slate-500 hover:text-slate-800 hover:bg-slate-200 rounded-lg transition" title="Reset Filter">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- Table Header Title with Info -->
+      <div class="px-5 py-3 bg-white border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span id="bookingTableTitle" class="text-xs font-bold uppercase tracking-wider text-slate-700">Inhouse Report Table</span>
+          <span id="recordBadge" class="bg-blue-50 text-blue-700 text-[11px] font-bold px-2 py-0.5 rounded-full border border-blue-200">
+            0 Data
+          </span>
+        </div>
+        <div class="text-xs text-slate-400">
+          Format data sesuai Google Spreadsheet Fallinda Hotel
+        </div>
+      </div>
+
+      <!-- Table Container -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-slate-100/80 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+              <th class="py-3.5 px-4 w-12 text-center">No</th>
+              <th class="py-3.5 px-4">Kamar</th>
+              <th class="py-3.5 px-4">Tipe Kamar</th>
+              <th class="py-3.5 px-4">F.O. Status</th>
+              <th class="py-3.5 px-4">Arrival</th>
+              <th class="py-3.5 px-4">Departure</th>
+              <th class="py-3.5 px-4">Nama Tamu</th>
+              <th class="py-3.5 px-3 text-center">Pax</th>
+              <th class="py-3.5 px-4 text-right">Harga</th>
+              <th class="py-3.5 px-4">Metode Bayar</th>
+              <th class="py-3.5 px-4">Kontak / WA</th>
+              <th class="py-3.5 px-4">Remark</th>
+              <th class="py-3.5 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bookingsTableBody" class="divide-y divide-slate-100">
+            <!-- Dynamic rows will be inserted here -->
+            <tr>
+              <td colspan="13" class="py-12 text-center text-slate-400">
+                <div class="flex flex-col items-center justify-center gap-2">
+                  <div class="w-8 h-8 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin"></div>
+                  <span>Memuat data inhouse...</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="tableScrollDock" class="fixed bottom-2 left-1/2 z-40 hidden w-[calc(100%-1rem)] max-w-7xl -translate-x-1/2 rounded-lg border border-slate-300 bg-white/95 px-2 py-1 shadow-lg backdrop-blur" aria-label="Kontrol geser tabel">
+    <div id="tableScrollDockRail" class="overflow-x-auto overflow-y-hidden">
+      <div id="tableScrollDockSpacer" class="h-2"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      FALLINDA HOTEL &copy; 2026 - Front Office Inhouse System &bull; Referensi Google Sheet INHOUSE REPORTED
+    </div>
+  </footer>
+
+  <!-- Modal: Report Date Range -->
+  <div id="reportRangeModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Rentang Tanggal Laporan</h3>
+          <p class="text-xs text-slate-400">Filter berdasarkan tanggal arrival</p>
+        </div>
+        <button id="btnCloseReportRange" type="button" class="text-slate-400 hover:text-white transition" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-500">Kosongkan tanggal untuk menyertakan semua data.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="text-xs font-bold text-slate-700">
+            Dari tanggal
+            <input id="reportDateStart" type="date" class="mt-1 w-full text-xs font-medium bg-white border border-slate-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+          </label>
+          <label class="text-xs font-bold text-slate-700">
+            Sampai tanggal
+            <input id="reportDateEnd" type="date" class="mt-1 w-full text-xs font-medium bg-white border border-slate-300 rounded-lg px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500">
+          </label>
+        </div>
+        <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-1">
+          <button id="btnCancelReportRange" type="button" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition">Batal</button>
+          <button id="btnConfirmPrintReport" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            Cetak Laporan
+          </button>
+          <button id="btnConfirmExportCsv" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-bold rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            Export CSV
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Reservasi -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="booking-modal-card bg-white rounded-2xl shadow-2xl max-w-2xl w-full border border-slate-200 overflow-x-hidden overflow-y-auto animate-in fade-in duration-200">
+      
+      <!-- Modal Header -->
+      <div class="booking-modal-header px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+            <i data-lucide="hotel" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="modalTitle" class="font-bold text-base">Check-In / Reservasi Baru</h3>
+            <p class="text-xs text-slate-400">Input data tamu dan reservasi kamar</p>
+          </div>
+        </div>
+        <button id="btnCloseModal" class="text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Form -->
+      <form id="bookingForm" class="booking-modal-form p-6 space-y-4">
+        <input type="hidden" id="bookingId">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Room Number and Type -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor Kamar / Tipe Kamar <span class="text-red-500">*</span></label>
+            <select id="formRoomSelection" required class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+              <option value="">Pilih nomor dan tipe kamar</option>
+            </select>
+            <input type="hidden" id="formRoomNo">
+            <input type="hidden" id="formRoomType">
+          </div>
+
+          <!-- Guest Name -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Tamu <span class="text-red-500">*</span></label>
+            <input type="text" id="formGuestName" required placeholder="Nama lengkap tamu" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+
+          <!-- Pax -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Tamu (Pax)</label>
+            <input type="number" id="formPax" min="1" max="10" value="2" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+
+          <!-- Arrival Date & Time -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal & Waktu Arrival</label>
+            <div class="flex gap-2">
+              <input type="date" id="formArrivalDate" required class="w-2/3 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+              <input type="time" id="formArrivalTime" value="14:00" class="w-1/3 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+          </div>
+
+          <!-- Departure Date & Time -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal & Waktu Departure</label>
+            <div class="flex gap-2">
+              <input type="date" id="formDepartureDate" class="w-2/3 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+              <input type="time" id="formDepartureTime" value="12:00" class="w-1/3 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+          </div>
+
+          <!-- Status FO -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">F.O. Status</label>
+            <select id="formFoStatus" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white font-semibold">
+              <option value="In-House">🟢 In-House (Menginap)</option>
+              <option value="Confirmed">🔵 Confirmed (Booking)</option>
+              <option value="Checked Out">⚪ Checked Out (Selesai)</option>
+              <option value="Cancelled">🔴 Cancelled</option>
+            </select>
+          </div>
+
+          <!-- Price -->
+          <div class="sm:col-span-2 bg-slate-50/80 p-3.5 rounded-xl border border-slate-200">
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-slate-700">
+                Harga Total (IDR) <span class="text-red-500">*</span>
+              </label>
+              <button type="button" id="btnToggleRateTable" class="text-[11px] font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                <span>Lihat Panduan Tarif</span>
+              </button>
+            </div>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 font-bold text-xs">Rp</span>
+              <input type="number" id="formPrice" required placeholder="Contoh: 250000" class="w-full text-sm pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none font-bold text-slate-900 bg-white">
+            </div>
+            <div id="priceRateBadge" class="mt-2 text-xs text-slate-600 flex flex-wrap items-center gap-1.5 min-h-[22px]">
+              <!-- Dynamic price calculation hint -->
+            </div>
+
+            <!-- Rate Table (collapsible inside modal) -->
+            <div id="rateTableCard" class="hidden mt-3 p-3 bg-white border border-amber-200 rounded-xl shadow-sm text-xs">
+              <div class="flex items-center justify-between font-bold text-amber-900 mb-2">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="tag" class="w-4 h-4 text-amber-600"></i>
+                  Tarif Kamar Fallinda Hotel
+                </span>
+                <span class="text-[10px] bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded-full font-bold">Standard</span>
+              </div>
+              <div class="overflow-x-auto rounded-lg border border-slate-200">
+                <table class="w-full text-xs text-left">
+                  <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                    <tr>
+                      <th class="py-2 px-3">Tipe Kamar</th>
+                      <th class="py-2 px-3">Weekdays (Minggu - Kamis)</th>
+                      <th class="py-2 px-3">Weekend (Jumat & Sabtu)</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2 px-3 font-semibold text-slate-800">Single</td>
+                      <td class="py-2 px-3 font-mono font-bold text-emerald-700">Rp 200.000</td>
+                      <td class="py-2 px-3 font-mono font-bold text-blue-700">Rp 220.000</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2 px-3 font-semibold text-slate-800">Superior</td>
+                      <td class="py-2 px-3 font-mono font-bold text-emerald-700">Rp 250.000</td>
+                      <td class="py-2 px-3 font-mono font-bold text-blue-700">Rp 280.000</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2 px-3 font-semibold text-slate-800">Deluxe</td>
+                      <td class="py-2 px-3 font-mono font-bold text-emerald-700">Rp 280.000</td>
+                      <td class="py-2 px-3 font-mono font-bold text-blue-700">Rp 300.000</td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                      <td class="py-2 px-3 font-semibold text-slate-800">Deluxe Balkon</td>
+                      <td class="py-2 px-3 font-mono font-bold text-emerald-700">Rp 300.000</td>
+                      <td class="py-2 px-3 font-mono font-bold text-blue-700">Rp 350.000</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-2 text-[11px] text-slate-500 italic">* Tarif otomatis menyesuaikan saat memilih tipe kamar dan tanggal check-in.</p>
+            </div>
+          </div>
+
+          <section class="sm:col-span-2 space-y-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4">
+            <div>
+              <h4 class="text-xs font-bold text-slate-800">Pembayaran DP & Pelunasan</h4>
+              <p class="mt-1 text-[11px] text-slate-600">DP dapat dibayar dengan metode apa pun. Sisa tagihan dapat dicatat saat check-in.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="formDpAmount" class="mb-1 block text-xs font-semibold text-slate-700">Nominal DP (IDR)</label>
+                <input type="number" id="formDpAmount" min="0" step="1000" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="formDpMethod" class="mb-1 block text-xs font-semibold text-slate-700">Metode pembayaran DP</label>
+                <input type="text" id="formDpMethod" maxlength="80" placeholder="Contoh: Transfer BCA, QRIS, e-wallet" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="formCheckinPaid" class="mb-1 block text-xs font-semibold text-slate-700">Dibayar saat check-in (IDR)</label>
+                <input type="number" id="formCheckinPaid" min="0" step="1000" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs outline-none focus:ring-2 focus:ring-blue-500">
+              </div>
+              <div>
+                <label for="formDpProof" class="mb-1 block text-xs font-semibold text-slate-700">Upload bukti pembayaran DP</label>
+                <input type="file" id="formDpProof" accept="image/jpeg,image/png,image/webp,application/pdf" class="block w-full text-[11px] text-slate-600 file:mr-2 file:rounded-lg file:border-0 file:bg-white file:px-3 file:py-2 file:text-[11px] file:font-semibold file:text-slate-700">
+                <p class="mt-1 text-[10px] text-slate-500">JPG, PNG, WEBP, atau PDF; maksimal 2,8 MB.</p>
+                <button type="button" id="btnViewDpProof" class="mt-1 hidden text-[11px] font-semibold text-blue-700 underline">Lihat bukti DP yang tersimpan</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-amber-200 pt-3 text-xs">
+              <span id="paymentStatusSummary" class="font-bold text-slate-700">Belum Dibayar</span>
+              <span class="font-semibold text-slate-700">Sisa tagihan: <strong id="paymentBalanceSummary" class="text-rose-700">Rp0</strong></span>
+            </div>
+          </section>
+
+          <!-- Payment -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+            <select id="formPayment" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+              <option value="Cash">Cash / Tunai</option>
+              <option value="Qris">QRIS</option>
+              <option value="Tiket.com">Tiket.com</option>
+              <option value="Agoda">Agoda</option>
+              <option value="Traveloka">Traveloka</option>
+              <option value="Transfer">Transfer Bank</option>
+            </select>
+          </div>
+
+          <!-- No HP / WhatsApp -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">No HP / WhatsApp</label>
+            <input type="text" id="formPhone" placeholder="Contoh: 081234567890" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+
+          <!-- ID Type & ID Number -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tipe & Nomor Identitas</label>
+            <div class="flex gap-2">
+              <select id="formIdType" class="w-1/3 text-xs px-2 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                <option value="KTP">KTP</option>
+                <option value="SIM">SIM</option>
+                <option value="Passport">Passport</option>
+              </select>
+              <input type="text" id="formIdNumber" placeholder="Nomor ID/NIK" class="w-2/3 text-xs px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+            <input type="email" id="formEmail" placeholder="tamu@example.com" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+
+        </div>
+
+        <!-- Address -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap</label>
+          <input type="text" id="formAddress" placeholder="Kota atau alamat lengkap tamu" class="w-full text-xs px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+        </div>
+
+        <!-- Remark -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Remark / Catatan Khusus</label>
+          <textarea id="formRemark" rows="2" placeholder="Catatan permintaan kamar, extra bed, info deposit, dll" class="w-full text-xs px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+          <button type="button" id="btnCancelModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition">
+            Batal
+          </button>
+          <button type="submit" id="btnSaveBooking" class="px-5 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition shadow-md shadow-blue-600/30">
+            Simpan Data
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white text-xs px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-slate-700">
+    <div id="toastIcon" class="text-emerald-400">
+      <i data-lucide="check-circle" class="w-5 h-5"></i>
+    </div>
+    <div id="toastMessage" class="font-medium">Notifikasi berhasil</div>
+  </div>
+
+  <!-- ==================== LOGIN OVERLAY ==================== -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md items-center justify-center p-4 overflow-y-auto" style="display:flex;">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full border border-slate-200/80 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Login Header -->
+      <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 text-center text-white relative border-b border-amber-500/20">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 flex items-center justify-center shadow-lg shadow-amber-500/30 text-slate-950 font-black text-2xl mb-3">
+          FH
+        </div>
+        <h2 class="text-xl font-extrabold tracking-tight">FALLINDA HOTEL</h2>
+        <p class="text-xs text-slate-400 mt-1">Sistem Otentikasi Front Office & Inhouse</p>
+        
+        <!-- Role Tabs Switcher -->
+        <div class="grid grid-cols-2 gap-2 mt-5 p-1 bg-slate-800/80 rounded-xl border border-slate-700">
+          <button id="tabLoginUser" type="button" class="py-2 text-xs font-bold rounded-lg transition text-white bg-blue-600 shadow-md">
+            Masuk sebagai User
+          </button>
+          <button id="tabLoginAdmin" type="button" class="py-2 text-xs font-bold rounded-lg transition text-slate-400 hover:text-white">
+            Masuk sebagai Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Login Body -->
+      <div class="p-6">
+        
+        <!-- Role Info Banner -->
+        <div id="roleInfoBanner" class="p-3 mb-5 rounded-xl text-xs flex items-start gap-2.5 bg-blue-50 text-blue-800 border border-blue-200">
+          <i data-lucide="info" class="w-4 h-4 mt-0.5 shrink-0 text-blue-600"></i>
+          <div>
+            <span class="font-bold block" id="roleInfoTitle">Akses User (Staff Front Office)</span>
+            <span id="roleInfoDesc" class="text-[11px] text-blue-700">Staff dapat melihat dan mengedit reservasi. Akun dibuat dan dikelola oleh administrator.</span>
+          </div>
+        </div>
+
+        <!-- FORM LOGIN -->
+        <form id="loginForm" class="space-y-4">
+          <!-- Username / Nama -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" id="loginUsernameLabel">Username / Nama Staff</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                <i data-lucide="user" class="w-4 h-4"></i>
+              </span>
+              <input type="text" id="loginUsername" required placeholder="Masukkan username atau nama" class="w-full text-xs pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+              </span>
+              <input type="password" id="loginPassword" required placeholder="Masukkan password" class="w-full text-xs pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+              <button type="button" id="toggleLoginPassword" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="btnSubmitLogin" class="w-full py-2.5 px-4 text-xs font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-500 transition shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
+            <span id="btnSubmitLoginText">Masuk sebagai Staff</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM (Hidden by default, for User only) -->
+        <form id="registerForm" class="space-y-4 hidden">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Staff</label>
+            <input type="text" id="regFullName" placeholder="Contoh: Sarah Melati" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Username Baru</label>
+            <input type="text" id="regUsername" placeholder="Contoh: sarah" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+            <input type="password" id="regPassword" minlength="12" placeholder="Minimal 12 karakter" class="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 outline-none">
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 text-xs font-bold rounded-xl text-white bg-emerald-600 hover:bg-emerald-500 transition shadow-lg shadow-emerald-600/30">
+            Daftarkan Akun Staff Baru
+          </button>
+        </form>
+
+        <!-- Toggle between Login & Register (User mode only) -->
+        <div id="userRegisterToggleContainer" class="mt-4 text-center hidden">
+          <button type="button" id="btnToggleRegister" class="text-xs text-blue-600 hover:text-blue-800 font-semibold underline underline-offset-2">
+            Belum punya akun staff? Daftar Akun Baru
+          </button>
+        </div>
+
+        <!-- Quick Demo Credentials Box -->
+        <div class="mt-5 p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px] text-slate-500">
+          <div class="font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+            <i data-lucide="key" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>Akun Dikelola Admin:</span>
+          </div>
+          <div id="quickCredentialHint" class="space-y-0.5">
+            Gunakan kredensial yang diberikan administrator.
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN TRACING & USER MANAGEMENT MODAL ==================== -->
+  <div id="adminTracingModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full border border-slate-200 overflow-hidden my-8 animate-in fade-in duration-200">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Panel Tracing & Manajemen Akun User (Admin)</h3>
+            <p class="text-xs text-slate-400">Kelola akun staff dan riwayat aktivitas audit</p>
+          </div>
+        </div>
+        <button id="btnCloseTracingModal" class="text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs Nav -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-6 pt-3 gap-2">
+        <button id="tabTracingUsers" class="px-4 py-2.5 text-xs font-bold border-b-2 border-amber-600 text-amber-600 transition flex items-center gap-2">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Daftar Akun Staff</span>
+        </button>
+        <button id="tabTracingLogs" class="px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition flex items-center gap-2">
+          <i data-lucide="activity" class="w-4 h-4"></i>
+          <span>Log Audit & Tracing Aktivitas</span>
+        </button>
+      </div>
+
+      <!-- Tab Content 1: User Accounts & Credentials -->
+      <div id="panelTracingUsers" class="p-6 space-y-4">
+        
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-50/80 p-4 rounded-xl border border-amber-200/80">
+          <div class="text-xs text-amber-900">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800">
+              <i data-lucide="info" class="w-4 h-4"></i>
+              <span>Manajemen Akun Staff</span>
+            </div>
+              <p class="mt-0.5 text-amber-700">Password tersimpan dalam bentuk hash dan tidak dapat dilihat. Admin dapat membuat atau mengatur ulang akun staff.</p>
+          </div>
+          <button id="btnOpenAddUserForm" class="px-3.5 py-2 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition whitespace-nowrap shadow-sm flex items-center gap-1.5">
+            <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+            <span>+ Tambah / Edit Akun Staff</span>
+          </button>
+        </div>
+
+        <!-- Add/Edit User Sub-Form (Collapsible) -->
+        <div id="addUserBox" class="hidden p-4 bg-slate-50 rounded-xl border border-slate-200">
+          <h4 class="text-xs font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4 text-blue-600"></i>
+            <span id="addUserBoxTitle">Tambah Akun Staff Baru</span>
+          </h4>
+          <form id="adminUserForm" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Lengkap</label>
+              <input type="text" id="adminUserFullName" required placeholder="Nama staf" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Username</label>
+              <input type="text" id="adminUserUsername" required placeholder="username" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Password</label>
+              <input type="password" id="adminUserPassword" required minlength="12" placeholder="Minimal 12 karakter" class="w-full text-xs px-3 py-2 rounded-lg border border-slate-300 outline-none focus:ring-2 focus:ring-blue-500 font-mono">
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="flex-1 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition shadow-sm">
+                Simpan
+              </button>
+              <button type="button" id="btnCancelAddUser" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-lg transition">
+                Batal
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Users Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
+              <tr>
+                <th class="py-3 px-4">Nama Lengkap</th>
+                <th class="py-3 px-4">Username</th>
+                <th class="py-3 px-4">Kredensial</th>
+                <th class="py-3 px-4">Role</th>
+                <th class="py-3 px-4">Login Terakhir</th>
+                <th class="py-3 px-4 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Tab Content 2: Activity Logs & Audit Trail -->
+      <div id="panelTracingLogs" class="p-6 space-y-4 hidden">
+        <div class="flex items-center justify-between">
+          <div class="text-xs text-slate-500">
+            Riwayat setiap aksi login, pembuatan check-in, update, dan penghapusan data secara realtime untuk tracing.
+          </div>
+          <button id="btnRefreshLogs" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh Log</span>
+          </button>
+        </div>
+
+        <!-- Logs Table -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-96">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200 sticky top-0">
+              <tr>
+                <th class="py-3 px-4">Waktu (WIB)</th>
+                <th class="py-3 px-4">Pelaku</th>
+                <th class="py-3 px-4">Role</th>
+                <th class="py-3 px-4">Aksi</th>
+                <th class="py-3 px-4">Rincian Aktivitas Tracing</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal: Tabel Tarif Kamar Resmi -->
+  <div id="rateModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full border border-slate-200 overflow-hidden animate-in fade-in duration-200">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+            <i data-lucide="tag" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Daftar Tarif Tipe Kamar</h3>
+            <p class="text-xs text-slate-400">Standar Harga Fallinda Hotel</p>
+          </div>
+        </div>
+        <button id="btnCloseRateModal" type="button" class="text-slate-400 hover:text-white transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">Tipe Kamar</th>
+                <th class="py-2.5 px-3">Weekdays<br><span class="text-[10px] font-normal text-slate-500">Minggu - Kamis</span></th>
+                <th class="py-2.5 px-3">Weekend<br><span class="text-[10px] font-normal text-slate-500">Jumat & Sabtu</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">Single</td>
+                <td class="py-3 px-3 font-mono font-bold text-emerald-700 text-sm">Rp 200.000</td>
+                <td class="py-3 px-3 font-mono font-bold text-blue-700 text-sm">Rp 220.000</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">Superior</td>
+                <td class="py-3 px-3 font-mono font-bold text-emerald-700 text-sm">Rp 250.000</td>
+                <td class="py-3 px-3 font-mono font-bold text-blue-700 text-sm">Rp 280.000</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">Deluxe</td>
+                <td class="py-3 px-3 font-mono font-bold text-emerald-700 text-sm">Rp 280.000</td>
+                <td class="py-3 px-3 font-mono font-bold text-blue-700 text-sm">Rp 300.000</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 font-bold text-slate-900">Deluxe Balkon</td>
+                <td class="py-3 px-3 font-mono font-bold text-emerald-700 text-sm">Rp 300.000</td>
+                <td class="py-3 px-3 font-mono font-bold text-blue-700 text-sm">Rp 350.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Keterangan Periode:</strong>
+            <ul class="list-disc list-inside mt-0.5 space-y-0.5 text-amber-800">
+              <li><strong>Weekdays:</strong> Menginap pada malam hari Minggu, Senin, Selasa, Rabu, Kamis.</li>
+              <li><strong>Weekend:</strong> Menginap pada malam hari Jumat & Sabtu.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="flex justify-end pt-2">
+          <button id="btnDismissRateModal" type="button" class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-900 hover:bg-slate-800 text-white transition">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Container (Hidden on screen, shown when printing) -->
+  <div id="printArea" class="hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

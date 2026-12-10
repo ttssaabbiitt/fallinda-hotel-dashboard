@@ -1,0 +1,22 @@
+{
+  "name": "fallinda-hotel-dashboard",
+  "version": "1.0.0",
+  "description": "Backend & Front Office Inhouse Report Dashboard for Fallinda Hotel",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.3.0",
+    "express": "^4.21.2"
+  },
+  "overrides": {
+    "@vercel/oidc": {
+      "@vercel/cli-config": "0.3.7"
+    }
+  }
+}

@@ -1,0 +1,389 @@
+[
+  {
+    "id": "LOG-1796890997607-194",
+    "timestamp": "2026-12-10T08:23:17.607Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1794159065769-256",
+    "timestamp": "2026-11-08T17:31:05.769Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1794159035812-424",
+    "timestamp": "2026-11-08T17:30:35.812Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1794079380841-566",
+    "timestamp": "2026-11-07T19:23:00.842Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-06112026222855-006 (Muhammad Tsabit, Kamar 306) oleh Administrator Front Office → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1794001227296-296",
+    "timestamp": "2026-11-06T21:40:27.296Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026162501-008 (Coba Hari Ini, Kamar 413) oleh Administrator Front Office → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793984802923-325",
+    "timestamp": "2026-11-06T17:06:42.923Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "CREATE_BOOKING",
+    "details": "Check-in baru oleh Anonim (user): Tamu \"Test Guest\", Kamar 201 → disimpan ke Google Sheet"
+  },
+  {
+    "id": "LOG-1793984802901-488",
+    "timestamp": "2026-11-06T17:06:42.901Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-06112026100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793984756592-265",
+    "timestamp": "2026-11-06T17:05:56.592Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-06112026100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793984456059-141",
+    "timestamp": "2026-11-06T17:00:56.060Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-06112026100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793984123053-694",
+    "timestamp": "2026-11-06T16:55:23.053Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026162501-009 (Test Guest, Kamar 416) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793984123018-546",
+    "timestamp": "2026-11-06T16:55:23.018Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026162501-009 (Test Guest, Kamar 416) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793984112495-509",
+    "timestamp": "2026-11-06T16:55:12.496Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026162501-009 (Test Guest, Kamar 416) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793983355002-568",
+    "timestamp": "2026-11-06T16:42:35.002Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793983354993-654",
+    "timestamp": "2026-11-06T16:42:34.993Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793983354976-535",
+    "timestamp": "2026-11-06T16:42:34.976Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793983354957-434",
+    "timestamp": "2026-11-06T16:42:34.957Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793983354949-734",
+    "timestamp": "2026-11-06T16:42:34.949Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793983354920-232",
+    "timestamp": "2026-11-06T16:42:34.920Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793980769692-646",
+    "timestamp": "2026-11-06T15:59:29.693Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-20261106100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793980549470-510",
+    "timestamp": "2026-11-06T15:55:49.470Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-06112026100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793980149941-614",
+    "timestamp": "2026-11-06T15:49:09.942Z",
+    "username": "anon",
+    "name": "Anonim",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-06112026100000-000 (Test Guest, Kamar 201) oleh Anonim → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793979296735-856",
+    "timestamp": "2026-11-06T15:34:56.735Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "CREATE_BOOKING",
+    "details": "Check-in baru oleh Administrator Front Office (admin): Tamu \"Rahmat\", Kamar 201 → disimpan ke Google Sheet"
+  },
+  {
+    "id": "LOG-1793979183569-226",
+    "timestamp": "2026-11-06T15:33:03.570Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793978311733-510",
+    "timestamp": "2026-11-06T15:18:31.733Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026131811-002 (test lagi, Kamar 308) oleh Administrator Front Office → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793977887528-307",
+    "timestamp": "2026-11-06T15:11:27.528Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026131811-002 (test lagi, Kamar 308) oleh Administrator Front Office → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793977885883-659",
+    "timestamp": "2026-11-06T15:11:25.884Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi SH-03112026131811-002 (test lagi, Kamar 308) oleh Administrator Front Office → Google Sheet diperbarui"
+  },
+  {
+    "id": "LOG-1793976164951-653",
+    "timestamp": "2026-11-06T14:42:44.951Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793976162135-603",
+    "timestamp": "2026-11-06T14:42:42.136Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "LOGOUT",
+    "details": "User \"Siti Rahma (Staff FO)\" keluar (logout) dari sistem"
+  },
+  {
+    "id": "LOG-1793974967895-948",
+    "timestamp": "2026-11-06T14:22:47.895Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793694554320-122",
+    "timestamp": "2026-11-03T08:29:14.320Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "LOGIN",
+    "details": "User/Staff \"Siti Rahma (Staff FO)\" (siti) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793694546606-526",
+    "timestamp": "2026-11-03T08:29:06.606Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGOUT",
+    "details": "Admin \"Administrator Front Office\" keluar (logout) dari sistem"
+  },
+  {
+    "id": "LOG-1793690331303-915",
+    "timestamp": "2026-11-03T07:18:51.303Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793690326853-774",
+    "timestamp": "2026-11-03T07:18:46.853Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "LOGOUT",
+    "details": "User \"Siti Rahma (Staff FO)\" keluar (logout) dari sistem"
+  },
+  {
+    "id": "LOG-1793690294177-726",
+    "timestamp": "2026-11-03T07:18:14.177Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "CHECKOUT",
+    "details": "Tamu \"sabit\" (Kamar 101) berhasil di-Check Out oleh Siti Rahma (Staff FO) (user)"
+  },
+  {
+    "id": "LOG-1793690284445-871",
+    "timestamp": "2026-11-03T07:18:04.445Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi BK-20261124-003 (test lagi, Kamar 104) oleh Siti Rahma (Staff FO) (user)"
+  },
+  {
+    "id": "LOG-1793690271389-29",
+    "timestamp": "2026-11-03T07:17:51.389Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi BK-20261117-002 (fery, Kamar 205) oleh Siti Rahma (Staff FO) (user)"
+  },
+  {
+    "id": "LOG-1793690212166-539",
+    "timestamp": "2026-11-03T07:16:52.166Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "EDIT_BOOKING",
+    "details": "Edit data reservasi BK-20261124-003 (test lagi, Kamar 104) oleh Siti Rahma (Staff FO) (user)"
+  },
+  {
+    "id": "LOG-1793690156699-136",
+    "timestamp": "2026-11-03T07:15:56.700Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "LOGIN",
+    "details": "User/Staff \"Siti Rahma (Staff FO)\" (siti) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793689757373-228",
+    "timestamp": "2026-11-03T07:09:17.373Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Administrator \"Administrator Front Office\" (admin) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1793689757363-45",
+    "timestamp": "2026-11-03T07:09:17.364Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "LOGIN",
+    "details": "User/Staff \"Siti Rahma (Staff FO)\" (siti) berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1730623000000",
+    "timestamp": "2026-11-03T13:45:00.000Z",
+    "username": "admin",
+    "name": "Administrator Front Office",
+    "role": "admin",
+    "action": "LOGIN",
+    "details": "Admin berhasil login ke sistem"
+  },
+  {
+    "id": "LOG-1730622000000",
+    "timestamp": "2026-11-03T12:15:00.000Z",
+    "username": "siti",
+    "name": "Siti Rahma (Staff FO)",
+    "role": "user",
+    "action": "LOGIN",
+    "details": "User Siti Rahma login ke sistem Front Office"
+  },
+  {
+    "id": "LOG-1730621000000",
+    "timestamp": "2026-11-03T11:20:00.000Z",
+    "username": "budi",
+    "name": "Budi Santoso (Staff FO)",
+    "role": "user",
+    "action": "LOGIN",
+    "details": "User Budi Santoso login ke sistem Front Office"
+  }
+]
